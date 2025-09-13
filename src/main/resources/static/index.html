@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电影评分系统</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-film"></i>
+                <span>电影评分系统</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> 首页
+                </a>
+                <a href="#" class="nav-link" onclick="showPage('movies')">
+                    <i class="fas fa-video"></i> 电影
+                </a>
+                <a href="#" class="nav-link" onclick="showPage('recommendations')">
+                    <i class="fas fa-chart-bar"></i> 推荐分析
+                </a>
+                <a href="#" class="nav-link" onclick="showPage('profile')" id="profile-link" style="display: none;">
+                    <i class="fas fa-user"></i> 个人中心
+                </a>
+                <a href="#" class="nav-link" onclick="logout()" id="logout-link" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> 退出
+                </a>
+                <a href="#" class="nav-link" onclick="showPage('login')" id="login-link">
+                    <i class="fas fa-sign-in-alt"></i> 登录
+                </a>
+            </div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main-content">
+        <!-- 首页 -->
+        <div id="home-page" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>欢迎来到电影评分系统</h1>
+                    <p>发现好电影，分享你的观影体验</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="showPage('movies')">
+                            <i class="fas fa-play"></i> 浏览电影
+                        </button>
+                        <button class="btn btn-secondary" onclick="showPage('login')">
+                            <i class="fas fa-user-plus"></i> 立即注册
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="features-section">
+                <div class="container">
+                    <h2>功能特色</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-star"></i>
+                            <h3>电影评分</h3>
+                            <p>为你喜欢的电影打分，分享你的观影感受</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-comments"></i>
+                            <h3>评论交流</h3>
+                            <p>与其他影迷交流观影心得，发现更多好电影</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-search"></i>
+                            <h3>智能推荐</h3>
+                            <p>基于你的评分和偏好，推荐适合的电影</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 登录页面 -->
+        <div id="login-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>登录</h2>
+                        <p>欢迎回来！</p>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-username">用户名</label>
+                            <input type="text" id="login-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">登录</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>还没有账号？ <a href="#" onclick="showRegister()">立即注册</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注册页面 -->
+        <div id="register-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>注册</h2>
+                        <p>加入我们，开始你的观影之旅！</p>
+                    </div>
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-username">用户名</label>
+                            <input type="text" id="register-username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-gender">性别</label>
+                            <select id="register-gender" name="gender">
+                                <option value="U">未设置</option>
+                                <option value="M">男</option>
+                                <option value="F">女</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-age">年龄</label>
+                            <input type="number" id="register-age" name="age" min="1" max="120">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">注册</button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>已有账号？ <a href="#" onclick="showLogin()">立即登录</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 电影列表页面 -->
+        <div id="movies-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>电影列表</h2>
+                    <div class="page-actions">
+                        <div class="search-box">
+                            <input type="text" id="movie-search" placeholder="搜索电影...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-primary" onclick="showAddMovieModal()" id="add-movie-btn" style="display: none;">
+                            <i class="fas fa-plus"></i> 添加电影
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="movies-grid" id="movies-grid">
+                    <!-- 电影卡片将通过 JavaScript 动态生成 -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <!-- 分页控件将通过 JavaScript 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 电影详情页面 -->
+        <div id="movie-detail-page" class="page">
+            <div class="container">
+                <div class="movie-detail" id="movie-detail">
+                    <!-- 电影详情将通过 JavaScript 动态生成 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 推荐分析页面 -->
+        <div id="recommendations-page" class="page">
+            <div class="container">
+                <div class="page-header">
+                    <h2>电影推荐分析</h2>
+                    <p>基于用户行为数据的智能推荐</p>
+                </div>
+                
+                <div class="recommendation-tabs">
+                    <div class="tab-nav">
+                        <button class="tab-btn active" onclick="showRecommendationTab('popular')">
+                            <i class="fas fa-fire"></i> 热门电影
+                        </button>
+                        <button class="tab-btn" onclick="showRecommendationTab('gender')">
+                            <i class="fas fa-venus-mars"></i> 性别偏好
+                        </button>
+                        <button class="tab-btn" onclick="showRecommendationTab('age')">
+                            <i class="fas fa-users"></i> 年龄段分析
+                        </button>
+                        <button class="tab-btn" onclick="showRecommendationTab('genre')">
+                            <i class="fas fa-tags"></i> 类型排行
+                        </button>
+                    </div>
+                    
+                    <!-- 热门电影标签页 -->
+                    <div id="recommendation-popular" class="tab-content active">
+                        <div class="stats-section">
+                            <h3>评价次数最多的10部电影</h3>
+                            <div class="chart-container">
+                                <div id="popular-movies-chart" class="chart"></div>
+                            </div>
+                            <div class="stats-grid" id="popular-movies-grid">
+                                <!-- 热门电影数据将通过 JavaScript 动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 性别偏好标签页 -->
+                    <div id="recommendation-gender" class="tab-content">
+                        <div class="gender-preference-section">
+                            <div class="gender-tabs">
+                                <button class="gender-tab-btn active" onclick="showGenderTab('male')">
+                                    <i class="fas fa-mars"></i> 男性偏好
+                                </button>
+                                <button class="gender-tab-btn" onclick="showGenderTab('female')">
+                                    <i class="fas fa-venus"></i> 女性偏好
+                                </button>
+                            </div>
+                            
+                            <div id="gender-male" class="gender-content active">
+                                <h4>男性评分最高的10部电影</h4>
+                                <div class="chart-container">
+                                    <div id="gender-comparison-chart" class="chart"></div>
+                                </div>
+                                <div class="stats-grid" id="male-preferences-grid">
+                                    <!-- 男性偏好数据将通过 JavaScript 动态生成 -->
+                                </div>
+                            </div>
+                            
+                            <div id="gender-female" class="gender-content">
+                                <h4>女性评分最高的10部电影</h4>
+                                <div class="chart-container">
+                                    <div id="gender-comparison-chart-female" class="chart"></div>
+                                </div>
+                                <div class="stats-grid" id="female-preferences-grid">
+                                    <!-- 女性偏好数据将通过 JavaScript 动态生成 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 年龄段分析标签页 -->
+                    <div id="recommendation-age" class="tab-content">
+                        <div class="age-analysis-section">
+                            <h3>电影年龄段分析</h3>
+                            <div class="age-analysis-form">
+                                <div class="form-group">
+                                    <label for="age-analysis-movie">选择电影：</label>
+                                    <select id="age-analysis-movie" onchange="loadAgeAnalysis()">
+                                        <option value="">请选择电影</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="age-analysis-results" id="age-analysis-results">
+                                <div class="chart-container">
+                                    <div id="age-analysis-chart" class="chart"></div>
+                                </div>
+                                <!-- 年龄段分析结果将通过 JavaScript 动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 类型排行标签页 -->
+                    <div id="recommendation-genre" class="tab-content">
+                        <div class="genre-ranking-section">
+                            <h3>各类型电影排行</h3>
+                            <div class="genre-selector">
+                                <label for="genre-select">选择电影类型：</label>
+                                <select id="genre-select" onchange="loadGenreRanking()">
+                                    <option value="">请选择类型</option>
+                                </select>
+                            </div>
+                            <div class="genre-ranking-results" id="genre-ranking-results">
+                                <div class="chart-container">
+                                    <div id="genre-ranking-chart" class="chart"></div>
+                                </div>
+                                <!-- 类型排行结果将通过 JavaScript 动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人中心页面 -->
+        <div id="profile-page" class="page">
+            <div class="container">
+                <div class="profile-header">
+                    <h2>个人中心</h2>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-sidebar">
+                        <div class="profile-info">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3 id="profile-username">用户名</h3>
+                        </div>
+                        <div class="profile-menu">
+                            <a href="#" class="profile-menu-item active" onclick="showProfileTab('ratings')">
+                                <i class="fas fa-star"></i> 我的评分
+                            </a>
+                            <a href="#" class="profile-menu-item" onclick="showProfileTab('reviews')">
+                                <i class="fas fa-comments"></i> 我的评论
+                            </a>
+                        </div>
+                    </div>
+                    <div class="profile-main">
+                        <div id="profile-ratings" class="profile-tab active">
+                            <h3>我的评分</h3>
+                            <div class="ratings-list" id="user-ratings">
+                                <!-- 用户评分列表将通过 JavaScript 动态生成 -->
+                            </div>
+                        </div>
+                        <div id="profile-reviews" class="profile-tab">
+                            <h3>我的评论</h3>
+                            <div class="reviews-list" id="user-reviews">
+                                <!-- 用户评论列表将通过 JavaScript 动态生成 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 模态框 -->
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title">welcome</h3>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- 模态框内容 -->
+                 欢迎来到电影评分系统
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
